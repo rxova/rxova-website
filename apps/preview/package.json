@@ -15,17 +15,17 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.42.6",
+    "@astrojs/starlight": "^0.43.3",
     "@rxova/astro-ui": "workspace:*",
     "@rxova/brand": "workspace:*",
-    "astro": "^7.4.13"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@playwright/test": "1.64.1",
-    "@vitest/coverage-v8": "^5.0.5",
-    "sharp": "^0.35.5",
+    "@playwright/test": "1.66.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "sharp": "^0.35.6",
     "typescript": "6.0.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   }
 }

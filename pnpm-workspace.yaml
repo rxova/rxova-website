@@ -4,22 +4,22 @@ packages:
 
 overrides:
   # GHSA-f88m-g3jw-g9cj and CVE-2026-96889: sharp <0.35.5 inherits libvips and librsvg CVEs via Astro's pin; drop when Astro depends on >=0.35.5
-  sharp: ">=0.35.5"
+  sharp: ">=0.35.6"
 
   # Not a security pin: one satteri version keeps `pnpm dedupe --check` stable across OSes; drop when @astrojs/mdx uses the 0.4 line
-  satteri: "0.10.5"
+  satteri: "0.11.7"
 
   # Not a security pin: @astrojs/astro2tsx accepts `^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3` and pnpm takes the highest, pairing a 2.0 prerelease runtime with @emnapi/core 1.11.3, which makes `astro check` die on `this.bridge.setLastError is not a function`; drop when astro2tsx stops offering the prereleases
   "@emnapi/runtime": "^1.11.3"
 
   # GHSA-rgw5-rvv9-x895, GHSA-6j4f-fj2g-mc7p, GHSA-qhr7-859c-m2p7, GHSA-q2hr-2g5m-vwhr: brace-expansion <5.0.12 DoS; arrives via minimatch many ways, so no direct bump reaches it
-  brace-expansion: ">=5.0.12"
+  brace-expansion: ">=5.1.6"
 
   # GHSA-xjj6-f33q-929c: undici <8.12.2 dies on an excessive content-length, via Astro's unifont; drop when Astro depends on >=8.12.2
-  undici: ">=8.12.2"
+  undici: ">=8.14.1"
 
   # GHSA-6g55-p6wh-862q: postcss <=8.5.22 reads an arbitrary .map via sourceMappingURL when `from` is unset
-  postcss: ">=8.5.29"
+  postcss: ">=8.5.35"
 
   # fast-uri <3.1.8: host-parsing and SSRF advisories (incl. GHSA-hrr3-gc8f-f4qj) via ajv; held to 3.x because ajv expects that major
   fast-uri: ">=3.1.8 <4"

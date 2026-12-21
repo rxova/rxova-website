@@ -12,12 +12,12 @@
   "devDependencies": {
     "@rxova/astro-ui": "workspace:*",
     "@rxova/brand": "workspace:*",
-    "@storybook-astro/framework": "^1.13.0",
-    "@storybook/addon-docs": "^10.6.3",
-    "@storybook/builder-vite": "^10.6.3",
-    "@types/node": "^26.6.5",
-    "astro": "^7.4.13",
-    "storybook": "^10.6.3",
+    "@storybook-astro/framework": "^1.19.1",
+    "@storybook/addon-docs": "^10.6.11",
+    "@storybook/builder-vite": "^10.6.11",
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.2",
+    "storybook": "^10.6.11",
     "typescript": "6.0.3"
   }
 }
