@@ -97,6 +97,33 @@ test.describe("on a phone", () => {
   });
 });
 
+// Chromium never puts a page in the back/forward cache under Playwright, so the restore is dispatched.
+test("a restore from the back/forward cache resyncs the page and every theme picker", async ({
+  page,
+}) => {
+  const errors: Error[] = [];
+  page.on("pageerror", (error) => errors.push(error));
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto(SPLASH);
+  const html = page.locator("html");
+  const pickers = page.locator("starlight-theme-select select");
+  await expect(html).toHaveAttribute("data-theme", "light");
+
+  for (const [stored, applied] of [
+    ["dark", "dark"],
+    ["", "light"],
+  ] as const) {
+    await page.evaluate((theme) => {
+      localStorage.setItem("starlight-theme", theme);
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    }, stored);
+    await expect(html).toHaveAttribute("data-theme", applied);
+    for (const picker of await pickers.all()) await expect(picker).toHaveValue(stored || "auto");
+  }
+  expect(await pickers.count()).toBeGreaterThan(0);
+  expect(errors).toEqual([]);
+});
+
 test.describe("on a phone without JavaScript", () => {
   test.use({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
 
