@@ -1,5 +1,15 @@
 # @rxova/astro-ui
 
+## 0.8.1
+
+### Patch Changes
+
+- [#194](https://github.com/rxova/rxova-website/pull/194) [`0cf9d0a`](https://github.com/rxova/rxova-website/commit/0cf9d0aa577d76fb65dbdc9e000b8e7dd061a9af) - Raise the floors of `lucide-static` to 1.96.0, `@fontsource/ibm-plex-mono` to 5.3.2 and `@fontsource/space-grotesk` to 5.3.1.
+
+- [#194](https://github.com/rxova/rxova-website/pull/194) [`aa56def`](https://github.com/rxova/rxova-website/commit/aa56def78a959d171d735e039ebbd110bb50ccc3) - Support Starlight 0.43, which removed `StarlightThemeProvider.updatePickers()`: `ThemeSelect` threw when a page was restored from the back/forward cache and left the picker on the old theme. Starlight before 0.43 keeps working.
+- Updated dependencies [[`0cf9d0a`](https://github.com/rxova/rxova-website/commit/0cf9d0aa577d76fb65dbdc9e000b8e7dd061a9af)]:
+  - @rxova/brand@1.7.1
+
 ## 0.8.0
 
 ### Minor Changes
