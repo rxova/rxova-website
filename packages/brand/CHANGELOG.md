@@ -1,5 +1,11 @@
 # @rxova/brand
 
+## 1.7.1
+
+### Patch Changes
+
+- [#194](https://github.com/rxova/rxova-website/pull/194) [`0cf9d0a`](https://github.com/rxova/rxova-website/commit/0cf9d0aa577d76fb65dbdc9e000b8e7dd061a9af) - Raise the floors of `lucide-static` to 1.96.0, `@fontsource/ibm-plex-mono` to 5.3.2 and `@fontsource/space-grotesk` to 5.3.1.
+
 ## 1.7.0
 
 ### Minor Changes

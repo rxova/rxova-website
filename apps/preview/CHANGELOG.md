@@ -1,5 +1,13 @@
 # @rxova/preview
 
+## 0.0.25
+
+### Patch Changes
+
+- Updated dependencies [[`0cf9d0a`](https://github.com/rxova/rxova-website/commit/0cf9d0aa577d76fb65dbdc9e000b8e7dd061a9af), [`aa56def`](https://github.com/rxova/rxova-website/commit/aa56def78a959d171d735e039ebbd110bb50ccc3)]:
+  - @rxova/astro-ui@0.8.1
+  - @rxova/brand@1.7.1
+
 ## 0.0.24
 
 ### Patch Changes
