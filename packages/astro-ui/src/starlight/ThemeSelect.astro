@@ -36,7 +36,16 @@ import Default from "@astrojs/starlight/components/ThemeSelect.astro";
 
     const theme = parseTheme(stored);
     document.documentElement.dataset.theme = theme === "auto" ? preferredColorScheme() : theme;
-    // Keeps the picker from disagreeing with the page it controls.
-    StarlightThemeProvider.updatePickers(theme);
+    // Keeps the picker from disagreeing with the page it controls. Starlight before 0.43 also swaps
+    // the picker's icon in script; 0.43 dropped that global and follows the selected option in CSS.
+    if (typeof StarlightThemeProvider !== "undefined") {
+      StarlightThemeProvider.updatePickers(theme);
+      return;
+    }
+    document
+      .querySelectorAll<HTMLSelectElement>("starlight-theme-select select")
+      .forEach((select) => {
+        select.value = theme;
+      });
   });
 </script>
