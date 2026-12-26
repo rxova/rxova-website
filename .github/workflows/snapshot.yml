@@ -21,4 +21,5 @@ jobs:
       id-token: write # trusted publishing
     uses: rxova/shared/.github/workflows/snapshot-release.yml@main
     with:
+      node-version: "26"
       tag: ${{ inputs.tag }}

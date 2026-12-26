@@ -20,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: rxova/shared/actions/setup-pnpm@main
+        with:
+          node-version: "26"
       - run: pnpm install --frozen-lockfile
       - name: Landing links and snippet imports
         run: pnpm exec vitest run scripts/repo/links.test.ts

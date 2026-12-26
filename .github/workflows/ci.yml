@@ -23,6 +23,8 @@ jobs:
   # (`repoConfig.scope`). A release commit or a documentation-only range skips the heavy jobs.
   commitlint:
     uses: rxova/shared/.github/workflows/commit-messages.yml@main
+    with:
+      node-version: "26"
 
   # Lint, format, actionlint, this repository's own checks (`check:repo`), build and typecheck.
   checks:
@@ -30,33 +32,42 @@ jobs:
     if: needs.commitlint.outputs.code-changed == 'true'
     uses: rxova/shared/.github/workflows/repo-checks.yml@main
     with:
+      node-version: "26"
       build-command: pnpm exec turbo run build
       extra-command: pnpm run check:repo
 
-  # The site deploys on one Node and one OS, so the suite runs on those.
+  # Development and the deploy are on Node 26; the published packages support Node 24, so the
+  # suite runs on both.
   test:
     needs: [commitlint]
     if: needs.commitlint.outputs.code-changed == 'true'
     uses: rxova/shared/.github/workflows/unit-tests.yml@main
     with:
-      node-versions: "[24]"
+      node-versions: "[24, 26]"
+      coverage-node-version: "26"
       operating-systems: '["ubuntu-latest"]'
 
   supply-chain:
     needs: [commitlint]
     if: needs.commitlint.outputs.code-changed == 'true'
     uses: rxova/shared/.github/workflows/supply-chain.yml@main
+    with:
+      node-version: "26"
 
   package-contract:
     needs: [commitlint]
     if: needs.commitlint.outputs.code-changed == 'true'
     uses: rxova/shared/.github/workflows/package-contract.yml@main
+    with:
+      node-version: "26"
 
   # Published-package changes need a changeset. Escape hatch: the `skip-changeset` label.
   changeset:
     name: changeset present
     needs: [commitlint]
     uses: rxova/shared/.github/workflows/changeset-gate.yml@main
+    with:
+      node-version: "26"
 
   e2e:
     name: e2e
@@ -67,6 +78,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: rxova/shared/actions/setup-pnpm@main
+        with:
+          node-version: "26"
       - uses: rxova/shared/actions/turbo-cache@main
       - run: pnpm install --frozen-lockfile
       - uses: rxova/shared/actions/setup-playwright@main
@@ -89,6 +102,8 @@ jobs:
     needs: [commitlint]
     if: needs.commitlint.outputs.docs-only == 'true'
     uses: rxova/shared/.github/workflows/docs-checks.yml@main
+    with:
+      node-version: "26"
 
   # `all checks` is the one required status: every job passed or was skipped.
   all-checks:

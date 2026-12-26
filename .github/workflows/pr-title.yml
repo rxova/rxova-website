@@ -21,3 +21,5 @@ jobs:
     # `changes.title` is only present when the edit touched the title.
     if: github.event.action != 'edited' || github.event.changes.title
     uses: rxova/shared/.github/workflows/lint-pr-title.yml@main
+    with:
+      node-version: "26"
